@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembayaran (Simulasi) - Sketsa.work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tata-letak { display: grid; gap: 1.25rem; padding: 1.5rem 0 0; }
+    @media (min-width: 768px) { .tata-letak { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+    .metode { display: grid; gap: .6rem; margin: 0 0 1rem; padding: 0; border: 0; }
+    .metode legend { font-family: "Montserrat", sans-serif; font-weight: 700; color: var(--navy); margin-bottom: .5rem; padding: 0; }
+    .pilihan { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; cursor: pointer; font-weight: 600; margin: 0; }
+    .pilihan:has(input:checked) { border-color: var(--navy); background: var(--navy-soft); }
+    .rincian { margin: 0 0 1rem; }
+    .rincian[hidden] { display: none; }
+    .qr { display: block; margin: .5rem auto; width: 160px; }
+    .baris { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); font-size: .92rem; }
+    .baris:last-child { border-bottom: 0; font-weight: 700; color: var(--navy); }
+    .pesan { margin-top: 1rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .92rem; }
+    .pesan.galat { background: #fdecec; color: #8a1c1c; border: 1px solid #f2b8b8; }
+    .pesan.sukses { background: #e6f4ec; color: var(--ok); border: 1px solid #b7dcc7; }
+    .nama-berkas { font-size: .85rem; color: var(--muted); margin: .35rem 0 0; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wadah">
+      <a class="merek" href="home.html">Sketsa.work</a>
+      <nav aria-label="Menu utama">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="customer.html">Custom</a></li>
+          <li><a href="pesanan.html">Pesanan</a></li>
+          <li><a href="consultation.html">Let's Talk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <h1>Pembayaran</h1>
+    <p class="catatan-simulasi" role="note">
+      Ini halaman simulasi. Tidak ada pembayaran asli yang diproses, dan QRIS serta nomor rekening di bawah hanya contoh.
+    </p>
+
+    <div class="tata-letak">
+      <form id="form-bayar" class="kotak" novalidate>
+        <fieldset class="metode">
+          <legend>Pilih metode pembayaran</legend>
+          <label class="pilihan"><input type="radio" name="metode" value="qris" checked> QRIS</label>
+          <label class="pilihan"><input type="radio" name="metode" value="transfer"> Transfer bank</label>
+          <label class="pilihan"><input type="radio" name="metode" value="ewallet"> Dompet digital</label>
+        </fieldset>
+
+        <div class="rincian" id="rincian-qris">
+          <h2>Pindai kode QRIS</h2>
+          <svg class="qr" viewBox="0 0 100 100" role="img" aria-label="Contoh kode QRIS, bukan kode pembayaran asli">
+            <rect width="100" height="100" fill="#fff" stroke="#123356" stroke-width="2"/>
+            <rect x="10" y="10" width="26" height="26" fill="#123356"/><rect x="16" y="16" width="14" height="14" fill="#fff"/><rect x="20" y="20" width="6" height="6" fill="#123356"/>
+            <rect x="64" y="10" width="26" height="26" fill="#123356"/><rect x="70" y="16" width="14" height="14" fill="#fff"/><rect x="74" y="20" width="6" height="6" fill="#123356"/>
+            <rect x="10" y="64" width="26" height="26" fill="#123356"/><rect x="16" y="70" width="14" height="14" fill="#fff"/><rect x="20" y="74" width="6" height="6" fill="#123356"/>
+            <rect x="44" y="44" width="8" height="8" fill="#123356"/><rect x="58" y="52" width="8" height="8" fill="#123356"/><rect x="70" y="64" width="8" height="8" fill="#123356"/><rect x="44" y="70" width="8" height="8" fill="#123356"/><rect x="80" y="80" width="8" height="8" fill="#123356"/><rect x="58" y="80" width="8" height="8" fill="#123356"/>
+          </svg>
+          <p class="nama-berkas" style="text-align:center">Contoh QRIS (simulasi)</p>
+        </div>
+
+        <div class="rincian" id="rincian-transfer" hidden>
+          <h2>Transfer ke rekening</h2>
+          <div class="baris"><span>Bank</span><span>Bank Contoh</span></div>
+          <div class="baris"><span>Nomor rekening</span><span>0000 0000 0000 (contoh)</span></div>
+          <div class="baris"><span>Atas nama</span><span>Nama Contoh</span></div>
+        </div>
+
+        <div class="rincian" id="rincian-ewallet" hidden>
+          <h2>Kirim ke dompet digital</h2>
+          <div class="baris"><span>Layanan</span><span>Dompet Contoh</span></div>
+          <div class="baris"><span>Nomor</span><span>0800 0000 0000 (contoh)</span></div>
+        </div>
+
+        <label for="bukti">Unggah bukti bayar</label>
+        <input type="file" id="bukti" name="bukti" accept="image/*,.pdf" aria-describedby="info-bukti">
+        <p class="nama-berkas" id="info-bukti">Format gambar atau PDF. Berkas tidak dikirim ke mana pun pada versi prototipe ini.</p>
+
+        <div id="pesan" role="status" aria-live="polite"></div>
+
+        <p style="margin:1rem 0 0; display:flex; gap:.6rem; flex-wrap:wrap">
+          <button type="submit" class="tombol">Konfirmasi pembayaran</button>
+          <a class="tombol sekunder" href="pesanan.html">Kembali ke Pesanan</a>
+        </p>
+      </form>
+
+      <aside class="kotak" aria-labelledby="judul-ringkasan">
+        <h2 id="judul-ringkasan">Ringkasan pesanan</h2>
+        <div class="baris"><span>Gantungan kunci clay (contoh)</span><span>Rp 35.000</span></div>
+        <div class="baris"><span>Biaya custom (contoh)</span><span>Rp 10.000</span></div>
+        <div class="baris"><span>Total</span><span>Rp 45.000</span></div>
+        <p class="nama-berkas">Data pesanan di atas adalah contoh.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wadah">Sketsa.work, Banda Aceh. Instagram <a href="https://www.instagram.com/sketsa.work" target="_blank" rel="noopener">@sketsa.work</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('form-bayar');
+      var pesan = document.getElementById('pesan');
+      var bukti = document.getElementById('bukti');
+      var info = document.getElementById('info-bukti');
+      var panel = {
+        qris: document.getElementById('rincian-qris'),
+        transfer: document.getElementById('rincian-transfer'),
+        ewallet: document.getElementById('rincian-ewallet')
+      };
+
+      form.addEventListener('change', function (e) {
+        if (e.target.name === 'metode') {
+          Object.keys(panel).forEach(function (k) { panel[k].hidden = (k !== e.target.value); });
+          pesan.innerHTML = '';
+        }
+        if (e.target === bukti && bukti.files.length) {
+          info.textContent = 'Berkas dipilih: ' + bukti.files[0].name;
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!bukti.files.length) {
+          pesan.innerHTML = '<div class="pesan galat">Bukti bayar belum diunggah. Pilih berkas gambar atau PDF, lalu tekan Konfirmasi pembayaran.</div>';
+          bukti.focus();
+          return;
+        }
+        pesan.innerHTML = '<div class="pesan sukses">Pembayaran dikonfirmasi (simulasi). Status pesanan dapat dilihat di halaman Pesanan.</div>';
+      });
+    })();
+  </script>
+</body>
+</html>
